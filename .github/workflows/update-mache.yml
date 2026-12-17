@@ -193,6 +193,7 @@ jobs:
           path: mache
           repository: "${{ github.repository_owner }}/mache"
           ref: ${{ needs.update.outputs.new_branch_name }}
+          token: ${{ steps.app-token.outputs.token }}
       - uses: namespacelabs/nscloud-checkout-action@v9
         name: Checkout sculptor
         with:
@@ -214,6 +215,31 @@ jobs:
           github-token: ${{ steps.app-token.outputs.token }}
           working-directory: mache
           step: "#step:7:1"
+      - name: Rebuild Patches
+        uses: ./sculptor/.github/actions/update-mache-helper
+        with:
+          cmd: ./gradlew --init-script=/tmp/init.gradle ':versions:${{ needs.update.outputs.new_project_name }}:rebuildPatches' --no-daemon
+          version: ${{ needs.update.outputs.new_folder_name }}
+          job-name: Build
+          action: "rebuild patches"
+          github-token: ${{ steps.app-token.outputs.token }}
+          working-directory: mache
+          step: "#step:8:1"
+      - name: Commit and push rebuilt patches
+        working-directory: mache
+        env:
+          VERSION: ${{ needs.update.outputs.new_folder_name }}
+          BRANCH: ${{ needs.update.outputs.new_branch_name }}
+        run: |
+          patch_dir="versions/$VERSION/patches"
+          changes=$(git status --porcelain=v1 --untracked-files=all -- "$patch_dir")
+          if [[ -n "$changes" ]]; then
+            git add -A -- "$patch_dir"
+            git config user.name "Sculptor"
+            git config user.email "166456271+mache-sculptor[bot]@users.noreply.github.com"
+            git commit -m "Rebuild patches for $VERSION"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
   cleanup:
     name: Cleanup
     runs-on: namespace-profile-linux-small
