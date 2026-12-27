@@ -34,13 +34,15 @@ repositories {
             includeGroupAndSubgroups("io.papermc")
         }
     }
-    maven("https://maven.neoforged.net/releases/") {
-        name = "Neoforged"
+    maven("https://repo.papermc.io/repository/maven-snapshots/") {
+        name = "PaperMCSnapshots"
         mavenContent {
-            releasesOnly()
-            includeGroupAndSubgroups("codechicken")
-            includeGroupAndSubgroups("net.covers1624")
+            snapshotsOnly()
+            includeGroupAndSubgroups("io.papermc")
         }
+    }
+    gradlePluginPortal {
+        content { includeGroup("io.papermc") }
     }
 }
 

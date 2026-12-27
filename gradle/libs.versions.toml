@@ -1,19 +1,6 @@
-[versions]
-serialize = "1.6.3"
-xml = "0.86.3"
-
-[plugins]
-spotless = "com.diffplug.gradle.spotless:8.1.0"
-
 [libraries]
-serialize-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialize" }
-serialize-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialize" }
-diffpatch = "io.codechicken:DiffPatch:1.5.0.30"
-coroutines = "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0"
-jgit = "org.eclipse.jgit:org.eclipse.jgit:7.7.1.202607240634-r"
-
-xml-core = { module = "io.github.pdvrieze.xmlutil:core-jvm", version.ref = "xml" }
-xml-serialize = { module = "io.github.pdvrieze.xmlutil:serialization-jvm", version.ref = "xml" }
+serialize-json = "org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3"
+papercut = "io.papermc:papercut-gradle-plugin:0.0.1-SNAPSHOT"
 
 # gradle
 gradle-shadow = "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin:9.3.0"
