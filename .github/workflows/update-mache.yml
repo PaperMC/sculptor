@@ -113,6 +113,8 @@ jobs:
           sed -i "s/^\( *\"version\": \)\"${old//./\\.}\"/\1\"$new\"/" "versions/$new/papercut.json"
           grep -q "^ *\"version\": \"$new\"" "versions/$new/papercut.json"
           sed -i "s|^!versions/.*|!versions/$new|" .gitignore
+          # Without this, the first Deploy run fails, because the lock still has the old version
+          (cd "versions/$new" && ./papercutw lock)
 
           git add .gitignore "versions/$new"
           git commit -m "Update to $new"
