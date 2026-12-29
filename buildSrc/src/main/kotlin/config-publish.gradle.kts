@@ -11,7 +11,7 @@ fun version(): String = version.toString()
 
 val shade: Configuration by configurations.creating
 configurations.implementation {
-    extendsFrom(shade)
+    extendsFrom(shade, configurations.shadow.get())
 }
 
 fun ShadowJar.configureStandard() {
@@ -29,26 +29,9 @@ fun ShadowJar.configureStandard() {
     }
 }
 
-tasks.named<AbstractArchiveTask>("sourcesJar") {
-    from(
-        zipTree(project(":sculptor-shared").tasks
-            .named("sourcesJar", AbstractArchiveTask::class)
-            .flatMap { it.archiveFile })
-    ) {
-        exclude("META-INF/**")
-    }
-}
-
-val prefix = project.name.substringAfter("sculptor-")
-
 gradlePlugin {
     website.set("https://github.com/PaperMC/sculptor")
     vcsUrl.set("https://github.com/PaperMC/sculptor")
-    plugins.create("sculptor-$prefix") {
-        id = "io.papermc.sculptor." + prefix
-        displayName = "sculptor $prefix"
-        tags.set(listOf("paper", "minecraft"))
-    }
 }
 
 tasks.shadowJar {
